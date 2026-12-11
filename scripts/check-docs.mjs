@@ -119,5 +119,9 @@ assert.deepEqual(
   'every tested component fixture should have a docs screenshot'
 );
 
-const oldDocsInfo = await stat(join(root, 'docs-old/docs-package'));
-assert.ok(oldDocsInfo.isDirectory(), 'legacy Dgeni docs package should stay in docs-old');
+// The AngularJS docs app is gone, but these native docs-shell components are
+// still loaded by test/component and the XSplit regression extension.
+for (const component of ['xsplit-navbar.js', 'xsplit-doc-shell.js']) {
+  const componentInfo = await stat(join(root, 'docs-old/app/js', component));
+  assert.ok(componentInfo.isFile(), `${component} docs-shell component should stay in docs-old/app/js`);
+}

@@ -21,8 +21,9 @@ from Bower, Gulp, Browserify, and the legacy Angular/Dgeni docs stack.
 - `examples/` contains the local examples server and the XSplit regression
   extension served on port `3999`.
 - `docs/` contains the new Astro/Starlight documentation site.
-- `docs-old/` preserves the legacy Angular/Dgeni docs stack as migration
-  reference.
+- `docs-old/app/js/` holds the native docs-shell custom elements used by
+  component tests and the XSplit regression extension; the legacy
+  Angular/Dgeni docs stack itself has been removed.
 - `test/smoke/` contains modern smoke and migration guard tests.
 - `scripts/` contains build, docs, CDP, and maintenance automation.
 - `artifacts/` is generated locally for CDP runs and is intentionally ignored.
@@ -256,15 +257,9 @@ formatting:
 npm run docs:check
 ```
 
-Build the preserved legacy docs output when needed:
-
-```sh
-npm run docs:legacy:build
-```
-
-The legacy docs stack is kept under `docs-old/` for reference while Starlight
-reaches parity. Do not restore Bower, Dgeni, Broccoli, Traceur, or the old
-generator workflow as active dependencies.
+The legacy AngularJS/Dgeni docs app has been removed; Starlight is the only
+documentation build. Do not restore Bower, Dgeni, Broccoli, Traceur, AngularJS,
+or the old generator workflow as dependencies.
 
 ## Tooling Reference
 

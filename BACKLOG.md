@@ -12,11 +12,11 @@ The current modern-to-legacy coverage map lives in [MODERN_PARITY_AUDIT.md](MODE
 
 Status: Planned later
 
-The legacy AngularJS docs app should eventually become a static documentation site. The current preference is Astro with Starlight, fed by future JSDoc or TSDoc annotations from `src/`, but the detailed docs-site plan should wait until the package and regression migration is close to complete.
+The legacy AngularJS docs app has been removed in favour of the static Astro/Starlight site. The current preference is Astro with Starlight, fed by future JSDoc or TSDoc annotations from `src/`, but the detailed docs-site plan should wait until the package and regression migration is close to complete.
 
 Notes:
 
-- AngularJS docs templates are documentation-generation views for public APIs, not runtime components for XSplit regression inventory.
+- The removed AngularJS docs templates were documentation-generation views for public APIs, not runtime components for XSplit regression inventory.
 - The current custom-element fixtures remain useful as regression baselines during the docs-shell replacement, but they are not the final implementation target.
 
 ## Deferred Biome Conformance

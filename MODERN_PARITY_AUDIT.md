@@ -42,8 +42,8 @@ there is explicit approval for a future major-version redesign.
   public method has equivalent modern coverage.
 - `test/functional/specs/**` remains a browser-oriented reference while the
   XSplit extension harness and CDP artifacts mature.
-- `docs-old/**.spec.js` remains reference material only; the
-  Dgeni/Broccoli/Angular docs pipeline is not part of the active build.
+- The Dgeni/Broccoli/Angular docs pipeline and its `docs-old/**.spec.js`
+  reference specs have been removed; they remain available in Git history.
 
 ## Remaining Acceptance Work
 

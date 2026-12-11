@@ -45,8 +45,10 @@ changes require explicit approval and a migration plan.
   are absent from active source.
 - Active package builds use Vite/npm scripts; legacy Gulp, Browserify, and
   Traceur entry points are absent from package metadata.
-- The inactive `tools/` tree has been removed. Dgeni docs source remains under
-  `docs-old/` as reference and is not an active dependency.
+- The inactive `tools/` tree has been removed. The AngularJS/Dgeni docs app and
+  its npm dependencies have been removed; `docs-old/app/js/` keeps only the
+  native docs-shell custom elements used by component tests and the XSplit
+  regression extension.
 - Vite library builds generate ESM, CommonJS, browser, minified browser, and type outputs.
 - Generated modern `dist/` outputs are ignored by git; release validation regenerates them before packing.
 - The examples server exposes `/examples/` and `/xsplit-extension/index.html` on port `3999`.
@@ -138,8 +140,8 @@ Exit criteria:
 
 - Active product documentation uses Astro with Starlight under `docs/`.
 - TypeDoc derives API and internal references from the TypeScript source.
-- The old Dgeni/Angular documentation source lives under `docs-old/` as
-  migration reference and is not active infrastructure.
+- The old Dgeni/Angular documentation source has been removed; it remains
+  available in Git history.
 - Documentation templates are public API views, not runtime XSplit components.
 
 Exit criteria:

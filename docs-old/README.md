@@ -1,30 +1,20 @@
-# Legacy Documentation Source Boundary
+# Legacy Docs-Shell Components
 
-This directory contains the old Angular/Dgeni-era documentation stack. It is
-kept as migration reference material while the new Astro/Starlight site lives in
-`docs/`.
+The old AngularJS/Dgeni documentation app, its generator packages, and the
+`docs:legacy:build` script have been removed. The Astro/Starlight site in
+`docs/` is the only documentation build; the removed sources remain available
+in Git history.
 
-## Legacy Build Surface
+This directory now holds only the two native custom elements that replaced the
+old docs shell:
 
-- `docs-old/app/` is the static legacy docs application copied by
-  `npm run docs:legacy:build`.
-- `scripts/build-legacy-docs.mjs` is the legacy docs build entry point.
-- Docs runtime vendor files come from npm packages or checked-in files under
-  `docs-old/app/`.
+- `docs-old/app/js/xsplit-navbar.js`
+- `docs-old/app/js/xsplit-doc-shell.js`
 
-## Reference-Only Source
+They are still loaded by `test/component/`, by the XSplit regression extension
+under `examples/xsplit-extension/`, and by the component fixture screenshots
+documented under `docs/src/content/docs/components/`. Keep their paths stable
+unless those consumers move with them.
 
-The package directories under `docs-old/` are retained as migration reference
-material:
-
-- `docs-old/docs-package/`
-- `docs-old/angular.io-package/`
-- `docs-old/public-docs-package/`
-- `docs-old/typescript-package/`
-- `docs-old/typescript-definition-package/`
-- `docs-old/links-package/`
-
-These directories are not part of the package build, examples server, or release
-workflow. Keep them available as references for the Astro/Starlight
-documentation migration, but do not add install-time dependencies or scripts just
-to make the old generator stack runnable again.
+Do not restore the AngularJS app, the Dgeni packages, or their npm
+dependencies.

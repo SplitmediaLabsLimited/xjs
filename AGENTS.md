@@ -138,7 +138,9 @@ Guidance for local LLM agents working in this repository.
 ## Documentation and Types
 
 - Active product documentation lives under `docs/` and uses Astro/Starlight.
-  `docs-old/` is migration reference material, not active infrastructure.
+  The legacy Angular/Dgeni docs app has been removed; `docs-old/app/js/`
+  keeps only the native docs-shell components used by component tests and the
+  XSplit regression extension.
 - Update public documentation in the same change when APIs, package entry
   points, examples, host behavior, or compatibility requirements would
   otherwise become inaccurate.
@@ -207,7 +209,8 @@ Guidance for local LLM agents working in this repository.
   - `examples/` contains examples and the XSplit regression extension served on
     port `3999`.
   - `docs/` contains the active Astro/Starlight site.
-  - `docs-old/` contains inactive legacy docs code.
+  - `docs-old/app/js/` contains the native docs-shell components still loaded
+    by component tests and the XSplit regression extension.
   - `artifacts/` contains ignored local CDP and screenshot evidence.
 - Modern code is ESM-first. Follow neighboring TypeScript/JavaScript style,
   including existing single-quoted imports and semicolons. Keep CommonJS output
