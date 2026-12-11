@@ -188,7 +188,7 @@ Guidance for local LLM agents working in this repository.
 ## Repository Setup and Layout
 
 - Package manager: npm. Expected Node version: `22.24.0`; package engine:
-  `>=22.12.0`. Prefer the Volta pin in `package.json`. The GitHub Pages docs
+  `>=22.24.0`. Prefer the Volta pin in `package.json`. The GitHub Pages docs
   build runs on Node `26.15.0`; keep `.github/workflows/pages.yml` and the
   docs toolchain compatible with both lines.
 - Initial setup from the repository root:

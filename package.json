@@ -41,7 +41,7 @@
     "access": "public"
   },
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.24.0"
   },
   "devDependencies": {
     "@astrojs/starlight": "^0.41.7",

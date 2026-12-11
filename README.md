@@ -28,8 +28,7 @@ from Bower, Gulp, Browserify, and the legacy Angular/Dgeni docs stack.
 ## Development Requirements
 
 - Node.js `22.24.0` is the expected runtime for library, test, and local docs
-  work. The package requires `node >=22.12.0`; the docs toolchain (Astro 7.4)
-  needs Node `22.23.4` or newer.
+  work. The package requires `node >=22.24.0`.
 - The GitHub Pages docs build runs on Node.js `26.15.0` (see
   `.github/workflows/pages.yml`).
 - npm is used for dependency installation and scripts.
