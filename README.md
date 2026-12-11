@@ -30,8 +30,10 @@ from Bower, Gulp, Browserify, and the legacy Angular/Dgeni docs stack.
 
 ## Development Requirements
 
-- Node.js `22.20.0` is the expected runtime. The package requires
-  `node >=22.12.0`.
+- Node.js `22.24.0` is the expected runtime for library, test, and local docs
+  work. The package requires `node >=22.12.0`.
+- The GitHub Pages docs build runs on Node.js `26.15.0` (see
+  `.github/workflows/pages.yml`).
 - npm is used for dependency installation and scripts.
 - XSplit Broadcaster on Windows is required for host integration testing.
 - XSplit's CEF remote debugging endpoint is expected at
@@ -43,7 +45,7 @@ Volta is the easiest way to pin Node consistently because this repository
 declares the desired version in `package.json`.
 
 ```sh
-volta install node@22.20.0
+volta install node@22.24.0
 npm ci
 npm run build
 ```
@@ -58,7 +60,7 @@ platform's normal version manager.
 Install these tools:
 
 - Git for Windows, including Git Bash or another shell with OpenSSH.
-- Node.js 22.20.0, preferably through Volta for Windows.
+- Node.js 22.24.0, preferably through Volta for Windows.
 - XSplit Broadcaster for CEF/host regression testing.
 
 Then initialize the repository:
@@ -66,7 +68,7 @@ Then initialize the repository:
 ```powershell
 git clone https://github.com/SplitmediaLabsLimited/xjs.git
 cd xjs
-volta install node@22.20.0
+volta install node@22.24.0
 npm ci
 npm run build
 ```
@@ -92,7 +94,7 @@ and use SSH forwarding to test against a remote Windows host.
 ```sh
 git clone https://github.com/SplitmediaLabsLimited/xjs.git
 cd xjs
-volta install node@22.20.0
+volta install node@22.24.0
 npm ci
 npm run build
 ```
@@ -106,7 +108,7 @@ remote Windows XSplit host.
 ```sh
 git clone https://github.com/SplitmediaLabsLimited/xjs.git
 cd xjs
-volta install node@22.20.0
+volta install node@22.24.0
 npm ci
 npm run build
 ```
