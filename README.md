@@ -31,7 +31,9 @@ from Bower, Gulp, Browserify, and the legacy Angular/Dgeni docs stack.
   work. The package requires `node >=22.24.0`.
 - The GitHub Pages docs build runs on Node.js `26.15.0` (see
   `.github/workflows/pages.yml`).
-- npm is used for dependency installation and scripts.
+- npm is used for dependency installation and scripts. npm 11 (bundled with
+  Node 26) blocks dependency install scripts unless they are listed under
+  `allowScripts` in `package.json`; only `lefthook` is allowed.
 - XSplit Broadcaster on Windows is required for host integration testing.
 - XSplit's CEF remote debugging endpoint is expected at
   `http://127.0.0.1:9222`.
