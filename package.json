@@ -51,7 +51,7 @@
     "@astrojs/starlight": "^0.41.7",
     "@biomejs/biome": "^2.4.15",
     "@web/test-runner": "^1.0.1",
-    "astro": "^7.2.3",
+    "astro": "^7.4.14",
     "lefthook": "^2.1.6",
     "rumdl": "^0.1.92",
     "starlight-typedoc": "^0.22.0",
