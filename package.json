@@ -51,7 +51,7 @@
   "devDependencies": {
     "@astrojs/starlight": "^0.41.7",
     "@biomejs/biome": "^2.4.15",
-    "@web/test-runner": "^0.20.2",
+    "@web/test-runner": "^1.0.1",
     "angular": "^1.8.3",
     "angular-animate": "^1.8.3",
     "angular-aria": "^1.8.3",
