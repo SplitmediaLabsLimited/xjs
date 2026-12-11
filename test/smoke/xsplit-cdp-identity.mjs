@@ -70,11 +70,10 @@ async function runScript(path) {
 
 try {
   await runScript('scripts/xsplit-cdp-runner.mjs');
-  await runScript('scripts/xsplit-component-screenshots.mjs');
 } finally {
   await new Promise((resolve) => server.close(resolve));
 }
 
-assert.deepEqual(requests, ['/json/version', '/json/version']);
+assert.deepEqual(requests, ['/json/version']);
 
 console.log('XSplit CDP identity contract passed.');

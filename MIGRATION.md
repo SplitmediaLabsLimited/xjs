@@ -14,7 +14,7 @@ surfaces now implemented on this branch.
 - Build CEF 103 compatible browser artifacts for XSplit-hosted extension usage.
 - Use Vite as the build foundation and avoid reintroducing Browserify or Gulp tasks.
 - Keep TypeScript 6 compatibility as the baseline so the project is positioned for TS-go when it becomes practical.
-- Grow regression coverage around package entry points, browser bundles, component fixtures, and XSplit CDP runs.
+- Grow regression coverage around package entry points, browser bundles, and XSplit CDP runs.
 - Track modern coverage against legacy Karma and functional behavior in [MODERN_PARITY_AUDIT.md](MODERN_PARITY_AUDIT.md).
 
 ## API Stability Constraint
@@ -45,12 +45,12 @@ changes require explicit approval and a migration plan.
   are absent from active source.
 - Active package builds use Vite/npm scripts; legacy Gulp, Browserify, and
   Traceur entry points are absent from package metadata.
-- The inactive `tools/` tree has been removed. Dgeni docs source remains under
-  `docs-old/` as reference and is not an active dependency.
+- The inactive `tools/` tree has been removed. The AngularJS/Dgeni docs app,
+  its docs-shell custom elements, their component fixtures, and their npm
+  dependencies have been removed.
 - Vite library builds generate ESM, CommonJS, browser, minified browser, and type outputs.
 - Generated modern `dist/` outputs are ignored by git; release validation regenerates them before packing.
 - The examples server exposes `/examples/` and `/xsplit-extension/index.html` on port `3999`.
-- The XSplit regression extension renders all current runtime custom elements as component fixtures.
 - The CDP runner targets `127.0.0.1:9222` and records console diagnostics,
   failed requests, page state, screenshots, and JSON artifacts.
 - Executable smokes protect package entries and public host behavior. Native
@@ -100,13 +100,11 @@ Treat XSplit CEF as the compatibility source of truth for browser-hosted behavio
 
 - Keep the examples server on port `3999`.
 - Keep the extension page free of Vite HMR client code.
-- Keep all runtime custom elements represented in the component fixtures manifest.
 - Use raw CDP for XSplit runs; Playwright remains optional for non-XSplit browser smoke tests.
 - Store useful CDP artifacts when manual runs succeed or reveal actionable environment failures.
 
 Exit criteria:
 
-- `npm run test:components` passes.
 - `npm test` passes.
 - Attached CDP runs write `artifacts/xsplit-cdp/latest-summary.json`.
 - Successful XSplit runs capture a screenshot and JSON result set.
@@ -118,8 +116,7 @@ Keep old tests only where they document behavior that the modern suite does not
 cover. Use [MODERN_PARITY_AUDIT.md](MODERN_PARITY_AUDIT.md) to decide which
 legacy areas can be retired.
 
-- Prefer executable behavior smokes and focused component tests over static
-  source-spelling guards.
+- Prefer executable behavior smokes over static source-spelling guards.
 - Keep the Karma/Jasmine files as reference-only input until equivalent modern
   behavior is protected; do not advertise an inactive legacy runner.
 - Move high-value legacy behavior into modern tests before dropping its
@@ -131,15 +128,13 @@ Exit criteria:
 
 - Every removed legacy test has equivalent or better modern coverage.
 - Example pages remain reachable from the examples server.
-- XSplit extension fixtures still cover the public UI shapes used for
-  regression screenshots.
 
 ### Phase 5: Documentation Site Migration
 
 - Active product documentation uses Astro with Starlight under `docs/`.
 - TypeDoc derives API and internal references from the TypeScript source.
-- The old Dgeni/Angular documentation source lives under `docs-old/` as
-  migration reference and is not active infrastructure.
+- The old Dgeni/Angular documentation source has been removed; it remains
+  available in Git history.
 - Documentation templates are public API views, not runtime XSplit components.
 
 Exit criteria:

@@ -228,52 +228,6 @@ html[data-has-hero] .card-grid {
   margin: 0 auto 2rem;
 }
 
-.xjs-fixture {
-  border: 1px solid var(--sl-color-hairline);
-  border-radius: 4px;
-  margin: 1rem 0;
-  padding: 1rem;
-  background: var(--xjs-panel);
-  color: var(--sl-color-text);
-}
-
-.xjs-fixture h2 {
-  margin-top: 0;
-}
-
-.xjs-fixture__preview {
-  margin: 0 0 1rem;
-}
-
-.xjs-fixture__preview img {
-  display: block;
-  width: 100%;
-  max-width: 760px;
-  border: 1px solid var(--sl-color-hairline);
-  border-radius: 4px;
-  background: #f8fafc;
-}
-
-.xjs-fixture__preview figcaption {
-  color: var(--sl-color-gray-3);
-  font-size: var(--sl-text-sm);
-  margin-top: 0.5rem;
-}
-
-.xjs-fixture dl {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.5rem 1rem;
-}
-
-.xjs-fixture dt {
-  font-weight: 700;
-}
-
-.xjs-fixture dd {
-  margin: 0;
-}
-
 @media (max-width: 48rem) {
   .site-title img {
     max-width: 210px;

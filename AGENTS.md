@@ -138,7 +138,8 @@ Guidance for local LLM agents working in this repository.
 ## Documentation and Types
 
 - Active product documentation lives under `docs/` and uses Astro/Starlight.
-  `docs-old/` is migration reference material, not active infrastructure.
+  The legacy Angular/Dgeni docs app and its docs-shell components have been
+  removed.
 - Update public documentation in the same change when APIs, package entry
   points, examples, host behavior, or compatibility requirements would
   otherwise become inaccurate.
@@ -168,7 +169,6 @@ Guidance for local LLM agents working in this repository.
   - `npm run build` for package output and declarations.
   - `npm test` for the default build and smoke suite.
   - `npm run test:full` for smoke plus the focused CEF compatibility contract.
-  - `npm run test:components` for modern component tests.
   - `npm run docs:check` for active documentation source.
   - `npm run docs:build` for the generated documentation site.
   - `npm run pack:check` for package or release changes.
@@ -187,12 +187,14 @@ Guidance for local LLM agents working in this repository.
 
 ## Repository Setup and Layout
 
-- Package manager: npm. Expected Node version: `22.20.0`; package engine:
-  `>=22.12.0`. Prefer the Volta pin in `package.json`.
+- Package manager: npm. Expected Node version: `22.24.0`; package engine:
+  `>=22.24.0`. Prefer the Volta pin in `package.json`. The GitHub Pages docs
+  build runs on Node `26.15.0`; keep `.github/workflows/pages.yml` and the
+  docs toolchain compatible with both lines.
 - Initial setup from the repository root:
 
   ```sh
-  volta install node@22.20.0
+  volta install node@22.24.0
   npm ci
   npm run build
   ```
@@ -207,7 +209,6 @@ Guidance for local LLM agents working in this repository.
   - `examples/` contains examples and the XSplit regression extension served on
     port `3999`.
   - `docs/` contains the active Astro/Starlight site.
-  - `docs-old/` contains inactive legacy docs code.
   - `artifacts/` contains ignored local CDP and screenshot evidence.
 - Modern code is ESM-first. Follow neighboring TypeScript/JavaScript style,
   including existing single-quoted imports and semicolons. Keep CommonJS output
@@ -268,10 +269,6 @@ Guidance for local LLM agents working in this repository.
   compatibility bundles even though the build regenerates them. Review their
   diff deliberately when a build-related task updates them; do not treat them
   as arbitrary hand-maintained source.
-- Component fixture screenshots and
-  `docs/src/assets/component-fixtures.json` are generated, committed docs
-  assets. Update them through `npm run docs:components:update`, not by manually
-  copying individual screenshots or editing manifest metadata.
 - Avoid committing `node_modules/`, `.astro/`, `artifacts/`, ignored generated
   docs, or unrelated `dist/` output.
 - Do not restore inactive legacy tooling merely because historical files or

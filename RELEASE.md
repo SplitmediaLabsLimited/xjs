@@ -25,7 +25,6 @@ Run the checks for each release boundary:
 
 ```sh
 npm run test:full
-npm run test:components
 npm run docs:check
 npm run docs:build
 npm run pack:check

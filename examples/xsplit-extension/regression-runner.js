@@ -57,71 +57,6 @@
     throw new Error('XJS browser bundle is not loaded');
   }
 
-  function getComponentFixtures() {
-    if (window.__xjsComponentFixturesReady) {
-      return window.__xjsComponentFixturesReady;
-    }
-    if (Array.isArray(window.__xjsComponentFixtures)) {
-      return Promise.resolve(window.__xjsComponentFixtures);
-    }
-    throw new Error('window.__xjsComponentFixtures is not defined');
-  }
-
-  function includesText(text, expected) {
-    return String(text || '').indexOf(expected) !== -1;
-  }
-
-  function assertFixtureText(fixture, element) {
-    (fixture.expectedText || []).forEach((expected) => {
-      if (!includesText(element.textContent, expected)) {
-        throw new Error(fixture.id + ' missing expected text: ' + expected);
-      }
-    });
-  }
-
-  function assertFixtureLinks(fixture, element) {
-    (fixture.expectedLinks || []).forEach((expectedHref) => {
-      var links = Array.prototype.slice.call(element.querySelectorAll('a'));
-      var matched = links.some(
-        (link) => link.getAttribute('href') === expectedHref || link.href === expectedHref
-      );
-      if (!matched) {
-        throw new Error(fixture.id + ' missing expected link: ' + expectedHref);
-      }
-    });
-  }
-
-  function assertFixtureSelectors(fixture, element) {
-    (fixture.expectedSelectors || []).forEach((selector) => {
-      if (!element.querySelector(selector)) {
-        throw new Error(fixture.id + ' missing expected selector: ' + selector);
-      }
-    });
-  }
-
-  function assertFixtureLayout(fixture, element) {
-    if (!fixture.minBoundingBox) {
-      return null;
-    }
-    var bounds = element.getBoundingClientRect();
-    if (
-      bounds.width < fixture.minBoundingBox.width ||
-      bounds.height < fixture.minBoundingBox.height
-    ) {
-      throw new Error(
-        fixture.id +
-          ' rendered too small: ' +
-          Math.round(bounds.width) +
-          'x' +
-          Math.round(bounds.height)
-      );
-    }
-    return {
-      width: Math.round(bounds.width),
-      height: Math.round(bounds.height),
-    };
-  }
-
   ['OnDialogLoadStart', 'OnDialogTitleChange', 'OnDialogLoadEnd'].forEach((callbackName) => {
     if (typeof window[callbackName] !== 'function') {
       window[callbackName] = () => {};
@@ -201,38 +136,6 @@
         }
         return checks;
       }),
-      runCheck('Docs component fixtures render', () =>
-        getComponentFixtures().then((fixtures) =>
-          fixtures.map((fixture) => {
-            var element = document.querySelector(fixture.selector);
-            if (!customElements.get(fixture.customElement)) {
-              throw new Error(fixture.customElement + ' custom element is not registered');
-            }
-            if (!element) {
-              throw new Error(fixture.id + ' fixture was not found');
-            }
-            if (
-              fixture.readyAttribute &&
-              element.getAttribute(fixture.readyAttribute) !== fixture.readyValue
-            ) {
-              throw new Error(fixture.id + ' fixture did not render');
-            }
-            assertFixtureText(fixture, element);
-            assertFixtureLinks(fixture, element);
-            assertFixtureSelectors(fixture, element);
-            var bounds = assertFixtureLayout(fixture, element);
-            return {
-              id: fixture.id,
-              tagName: element.tagName.toLowerCase(),
-              ready: fixture.readyAttribute ? element.getAttribute(fixture.readyAttribute) : null,
-              text: element.textContent.trim().replace(/\s+/g, ' '),
-              linkCount: element.querySelectorAll('a').length,
-              selectorCount: fixture.expectedSelectors ? fixture.expectedSelectors.length : 0,
-              bounds: bounds,
-            };
-          })
-        )
-      ),
     ];
 
     return Promise.all(checks).then((results) => {
