@@ -1,6 +1,6 @@
 # Modern Test Parity Audit
 
-This audit tracks how modern smoke and component tests cover behavior that is
+This audit tracks how modern smoke tests cover behavior that is
 still protected by the legacy Karma and functional suites. The goal is API
 stability during modernization: legacy-shaped behavior remains covered until
 there is explicit approval for a future major-version redesign.
@@ -28,11 +28,8 @@ there is explicit approval for a future major-version redesign.
   proxy calls, and local-mode rejection.
 - System discovery and addable APIs: the system smokes cover camera,
   microphone, game, screen, URL, replay, group, and playlist factories.
-- Component and host-harness coverage: `test/component/*.test.js` executes the
-  custom elements in a browser, `scripts/check-docs.mjs` validates
-  fixture-to-doc-to-screenshot relationships, and raw CDP provides
-  authoritative XSplit/CEF host evidence. Static implementation-token tests
-  were removed.
+- Host-harness coverage: raw CDP provides authoritative XSplit/CEF host
+  evidence. Static implementation-token tests were removed.
 - Utility value objects: `test/smoke/util-value-objects.mjs` covers `Color`,
   `Rectangle`, thumbnail parsing, environment detection, and value conversions.
 
@@ -66,8 +63,8 @@ there is explicit approval for a future major-version redesign.
   is not an instruction to reproduce every historical assertion.
 - Prefer one focused host-boundary smoke over source-token assertions or
   multiple tests of the same getter/setter pattern.
-- Use `npm test` for ordinary source changes, `npm run test:components` for
-  custom-element behavior, native docs/package commands for those artifacts,
-  and raw CDP for authoritative XSplit/CEF integration evidence.
+- Use `npm test` for ordinary source changes, native docs/package commands for
+  those artifacts, and raw CDP for authoritative XSplit/CEF integration
+  evidence.
 - Retire legacy Karma specs only after the corresponding public behavior is
   protected; do not mechanically modernize inactive reference files.

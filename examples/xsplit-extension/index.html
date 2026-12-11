@@ -7,20 +7,11 @@
     <link rel="stylesheet" href="./style.css">
   </head>
   <body>
-    <xsplit-navbar></xsplit-navbar>
     <main>
       <header class="surface-header">
         <h1>XJS Regression Extension</h1>
         <p id="status">Ready to run host regression checks.</p>
       </header>
-
-      <section data-example-section="component-fixtures">
-        <div class="section-heading">
-          <h2>Component Examples</h2>
-          <p>Rendered from the same fixture metadata used by the regression runner.</p>
-        </div>
-        <div id="component-fixture-gallery" class="component-gallery"></div>
-      </section>
 
       <section data-example-section="config-preview">
         <h2>Config Preview</h2>
@@ -48,10 +39,6 @@
       </section>
     </main>
     <script src="../../dist/xjs.js"></script>
-    <script src="../../docs-old/app/js/xsplit-navbar.js"></script>
-    <script src="../../docs-old/app/js/xsplit-doc-shell.js"></script>
-    <script src="./component-fixtures.js"></script>
-    <script src="./component-fixture-gallery.js"></script>
     <script src="./regression-runner.js"></script>
     <script>
       document.getElementById('run').addEventListener('click', () => {

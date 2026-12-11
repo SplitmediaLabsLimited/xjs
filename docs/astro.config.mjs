@@ -65,12 +65,7 @@ export default defineConfig({
             { label: 'Quick Start', link: '/quick-start/' },
             { label: 'Tutorials', link: '/tutorials/' },
             { label: 'Support', link: '/support/' },
-            { label: 'Components', link: '/components/' },
           ],
-        },
-        {
-          label: 'Components',
-          items: [{ autogenerate: { directory: 'components' } }],
         },
         {
           label: 'Tutorials',

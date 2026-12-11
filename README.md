@@ -21,9 +21,6 @@ from Bower, Gulp, Browserify, and the legacy Angular/Dgeni docs stack.
 - `examples/` contains the local examples server and the XSplit regression
   extension served on port `3999`.
 - `docs/` contains the new Astro/Starlight documentation site.
-- `docs-old/app/js/` holds the native docs-shell custom elements used by
-  component tests and the XSplit regression extension; the legacy
-  Angular/Dgeni docs stack itself has been removed.
 - `test/smoke/` contains modern smoke and migration guard tests.
 - `scripts/` contains build, docs, CDP, and maintenance automation.
 - `artifacts/` is generated locally for CDP runs and is intentionally ignored.
@@ -209,36 +206,6 @@ targets CEF 103. Playwright remains useful for normal browser checks, but the
 host regression path should not depend on Playwright compatibility with that
 CEF version.
 
-## Component Fixture Screenshots
-
-The docs component pages use the same fixture metadata as the XSplit extension
-and regression runner.
-
-Capture component fixtures through the XSplit/CEF CDP target:
-
-```sh
-npm run docs:components:capture
-```
-
-This writes local artifacts under `artifacts/component-fixtures/`.
-
-Update the documentation screenshots from a fresh CEF capture:
-
-```sh
-npm run docs:components:update
-```
-
-That command:
-
-1. Captures each fixture through `component-capture.html`.
-2. Copies screenshots into `docs/public/component-fixtures/`.
-3. Updates `docs/src/assets/component-fixtures.json`.
-4. Runs `npm run docs:check`.
-
-The generated screenshots and manifest are committed because they are part of
-the rendered documentation site. The timestamped `artifacts/` source captures
-are local only.
-
 ## Documentation
 
 Run the new Starlight docs site locally:
@@ -253,8 +220,7 @@ Build the new static documentation site into `dist/docs`:
 npm run docs:build
 ```
 
-Validate docs fixture links, Biome errors for active docs source, and Markdown
-formatting:
+Validate Biome errors for active docs source and Markdown formatting:
 
 ```sh
 npm run docs:check
@@ -275,10 +241,9 @@ or the old generator workflow as dependencies.
 - Biome is used for active source/docs checks, currently with an error-focused
   gate.
 - rumdl checks and formats Markdown/MDX docs content.
-- Web Test Runner covers modern component tests.
 - The old Karma/Jasmine unit-test files and config remain in the tree as
   historical reference, but the runner tooling is no longer installed. Prefer
-  the modern smoke, component, and CDP tests for active maintenance.
+  the modern smoke and CDP tests for active maintenance.
 - Raw CDP over `localhost:9222` is used for XSplit-hosted CEF regression.
 
 ## Release build notes

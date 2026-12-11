@@ -17,7 +17,6 @@ The legacy AngularJS docs app has been removed in favour of the static Astro/Sta
 Notes:
 
 - The removed AngularJS docs templates were documentation-generation views for public APIs, not runtime components for XSplit regression inventory.
-- The current custom-element fixtures remain useful as regression baselines during the docs-shell replacement, but they are not the final implementation target.
 
 ## Deferred Biome Conformance
 

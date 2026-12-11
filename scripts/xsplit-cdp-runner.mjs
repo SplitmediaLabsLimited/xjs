@@ -117,7 +117,6 @@ async function collectPageState(socket) {
       readyState: document.readyState,
       title: document.title,
       runnerType: typeof window.__runXjsRegressionSuite,
-      fixtureCount: Array.isArray(window.__xjsComponentFixtures) ? window.__xjsComponentFixtures.length : null,
       scripts: Array.from(document.scripts).map(script => script.src || '[inline]'),
       bodyText: document.body ? document.body.innerText.slice(0, 1000) : null,
     }))()`,
